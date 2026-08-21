@@ -123,7 +123,7 @@ export default function PostDetail() {
         data-testid="content-post-body"
       />
 
-      <AdSlot type="in-content" className="my-16" />
+      <AdSlot type="in-content" format="in-article" className="my-16" />
 
       <div className="flex flex-wrap gap-2 mt-12 pt-10 border-t border-border/50">
         {post.tags.map((t) => (
@@ -134,6 +134,8 @@ export default function PostDetail() {
           </Link>
         ))}
       </div>
+
+      <AdSlot type="bottom" format="multiplex" className="my-12" />
 
       {related && related.length > 0 && (
         <section className="mt-20 pt-16 border-t border-border/50">

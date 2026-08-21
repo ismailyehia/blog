@@ -1,34 +1,66 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { cn } from "@/lib/utils";
 
 interface AdSlotProps {
-  type: "top" | "sidebar" | "mobile" | "in-content";
+  type: "top" | "sidebar" | "mobile" | "in-content" | "bottom";
+  format?: "display" | "in-article" | "multiplex" | "video";
   className?: string;
+  slotId?: string;
 }
 
-export function AdSlot({ type, className }: AdSlotProps) {
+export function AdSlot({ type, format = "display", className, slotId }: AdSlotProps) {
   const dimensions = {
-    top: "w-full max-w-[728px] h-[90px]",
-    sidebar: "w-[300px] h-[250px]",
-    mobile: "w-[320px] h-[100px]",
-    "in-content": "w-full max-w-[728px] h-[90px]"
+    top: "w-full max-w-[728px] min-h-[90px]",
+    sidebar: "w-[300px] min-h-[250px]",
+    mobile: "w-[320px] min-h-[100px]",
+    "in-content": "w-full max-w-[728px] min-h-[120px]",
+    bottom: "w-full max-w-[728px] min-h-[250px]"
   };
+
+  useEffect(() => {
+    try {
+      // @ts-ignore
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (e) {
+      // AdSense script handles auto ads silently
+    }
+  }, []);
+
+  // Configure AdSense attributes according to ad format for maximum RPM / revenue
+  const adAttributes: Record<string, string> = {
+    "data-ad-client": "ca-pub-4237776629076110"
+  };
+
+  if (slotId) {
+    adAttributes["data-ad-slot"] = slotId;
+  } else {
+    if (format === "in-article") {
+      adAttributes["data-ad-format"] = "fluid";
+      adAttributes["data-ad-layout"] = "in-article";
+    } else if (format === "multiplex" || format === "video") {
+      adAttributes["data-ad-format"] = "autorelaxed";
+      adAttributes["data-matched-content-ui-type"] = "image_card_stacked";
+    } else {
+      adAttributes["data-ad-format"] = "auto";
+      adAttributes["data-full-width-responsive"] = "true";
+    }
+  }
 
   return (
     <div 
       className={cn(
-        "flex flex-col items-center justify-center bg-muted/30 border border-dashed border-border rounded-lg overflow-hidden mx-auto my-6 relative group",
+        "flex flex-col items-center justify-center bg-muted/20 border border-dashed border-border/30 rounded-lg overflow-hidden mx-auto my-6 relative min-h-[90px]",
         dimensions[type],
         className
       )}
     >
-      <div className="absolute inset-0 flex items-center justify-center opacity-50 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-muted-foreground/20 to-transparent pointer-events-none"></div>
-      <span className="text-xs uppercase tracking-widest text-muted-foreground font-mono font-medium opacity-70 z-10">
-        Ad Slot — AdSense
-      </span>
-      <span className="text-[10px] text-muted-foreground/50 mt-1 z-10">
-        {type === "top" || type === "in-content" ? "728x90" : type === "sidebar" ? "300x250" : "320x100"}
-      </span>
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block", width: "100%", height: "100%" }}
+        {...adAttributes}
+      />
     </div>
   );
 }
+
+

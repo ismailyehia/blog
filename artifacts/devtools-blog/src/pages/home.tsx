@@ -1,9 +1,9 @@
 import { useSEO } from "@/hooks/use-seo";
 import { Link } from "wouter";
-import { 
-  useGetSiteStats, 
-  useListRecentPosts, 
-  useListPopularPosts, 
+import {
+  useGetSiteStats,
+  useListRecentPosts,
+  useListPopularPosts,
   useListFeaturedPosts,
   useListCategories,
   useListTools
@@ -46,7 +46,7 @@ export default function Home() {
               {i18n.language === 'en' ? (
                 <>The essential toolkit for <span className="text-primary font-mono tracking-tighter">{'<Engineers/>'}</span></>
               ) : (
-                <>الأدوات الأساسية لـ <span className="text-primary font-mono tracking-tighter">{'<المهندسين/>'}</span></>
+                <>الأدوات الأساسية لـ <span className="text-primary font-mono tracking-tighter">{'المطورين'}</span></>
               )}
             </h1>
             <p className="text-xl text-muted-foreground mb-10 leading-relaxed">
@@ -61,7 +61,7 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          
+
           {/* Stats Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20">
             {[
@@ -95,7 +95,7 @@ export default function Home() {
               {t("common.view_all")} <ArrowRight className={`${i18n.language === 'ar' ? 'rotate-180' : ''} w-4 h-4`} />
             </Link>
           </div>
-          
+
           {featuredLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[1, 2, 3].map(i => <Skeleton key={i} className="h-96 w-full rounded-xl" />)}
@@ -124,7 +124,7 @@ export default function Home() {
               {t("common.view_all")} <ArrowRight className={`${i18n.language === 'ar' ? 'rotate-180' : ''} w-4 h-4`} />
             </Link>
           </div>
-          
+
           {toolsLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[1, 2, 3, 4, 5, 6, 7, 8].map(i => <Skeleton key={i} className="h-32 w-full rounded-xl" />)}
@@ -148,13 +148,13 @@ export default function Home() {
       <section className="py-16 bg-muted/10 border-t border-border/40">
         <div className="container mx-auto max-w-7xl px-4">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            
+
             {/* Recent Posts */}
             <div className="lg:col-span-2">
               <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
                 <ShieldAlert className="w-6 h-6 text-primary" /> {t("home.latest_articles")}
               </h2>
-              
+
               {recentLoading ? (
                 <div className="space-y-6">
                   {[1, 2, 3].map(i => <Skeleton key={i} className="h-40 w-full rounded-xl" />)}
@@ -164,10 +164,10 @@ export default function Home() {
                   {recentPosts?.map(post => (
                     <div key={post.id} className="group flex flex-col sm:flex-row gap-6 items-start">
                       <Link href={`/blog/${post.slug}`} className="block shrink-0 w-full sm:w-48 aspect-video sm:aspect-square overflow-hidden rounded-lg relative">
-                        <img 
-                          src={post.coverImageUrl} 
-                          alt={post.title} 
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+                        <img
+                          src={post.coverImageUrl}
+                          alt={post.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </Link>
                       <div className="flex-1 min-w-0">
@@ -231,8 +231,8 @@ export default function Home() {
                 ) : (
                   <div className="flex flex-wrap gap-2">
                     {categories?.map(category => (
-                      <Link 
-                        key={category.slug} 
+                      <Link
+                        key={category.slug}
                         href={`/categories/${category.slug}`}
                         className="px-3 py-1.5 bg-card border border-border hover:border-primary/50 hover:bg-primary/5 rounded-md text-sm font-medium transition-colors"
                       >
@@ -245,7 +245,7 @@ export default function Home() {
 
               <AdSlot type="sidebar" />
             </div>
-            
+
           </div>
         </div>
       </section>
