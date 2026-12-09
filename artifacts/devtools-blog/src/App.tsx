@@ -1,4 +1,5 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
+import { useHashLocation } from "wouter/use-hash-location";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -55,6 +56,10 @@ import { useEffect } from "react";
 
 function App() {
   const { i18n } = useTranslation();
+  const isLandingPage = document.getElementById("root")?.hasAttribute("data-dropify-app");
+  const routingOptions = isLandingPage
+    ? { hook: useHashLocation }
+    : { base: import.meta.env.BASE_URL?.replace(/\/$/, "") || "" };
 
   useEffect(() => {
     document.documentElement.dir = i18n.language === "ar" ? "rtl" : "ltr";
@@ -64,7 +69,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL?.replace(/\/$/, "") || ""}>
+        <WouterRouter {...routingOptions}>
           <Router />
         </WouterRouter>
         <Toaster />
